@@ -28,8 +28,8 @@ jobs:
       - uses: actions/create-github-app-token@v3
         id: app-token
         with:
-          app-id: ${{ secrets.APP_ID }}
-          private-key: ${{ secrets.PRIVATE_KEY }}
+          client-id: ${{ secrets.LONGKEY_IMAGE_PUBLISHER_CLIENT_ID }}
+          private-key: ${{ secrets.LONGKEY_IMAGE_PUBLISHER_PRIVATE_KEY }}
 
       - name: Setup git
         run: |
