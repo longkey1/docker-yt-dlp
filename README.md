@@ -31,4 +31,4 @@ docker run --rm -v "$PWD:/work" -w /work \
 - `latest` follows the latest stable yt-dlp release available at build time.
 - A tag such as `2026.11.23` matches the installed yt-dlp release. Rebuilds can update the base image and other dependencies for the same yt-dlp version.
 
-Scheduled builds run every Sunday at 00:00 JST.
+Scheduled builds run about once a week.
