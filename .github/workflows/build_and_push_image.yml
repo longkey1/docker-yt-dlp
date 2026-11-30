@@ -4,6 +4,7 @@ on:
   push:
     branches-ignore:
       - master
+      - 'build/**'
 
   workflow_call:
     inputs:
@@ -28,6 +29,13 @@ jobs:
         uses: actions/checkout@v5
         with:
           ref: ${{ inputs.ref || github.sha }}
+
+      - name: Read base image
+        id: base
+        run: |
+          image=$(cat .base-image)
+          test -n "$image"
+          printf 'image=%s\n' "$image" >> "$GITHUB_OUTPUT"
 
       - name: Resolve yt-dlp version and tags
         id: version
@@ -64,7 +72,9 @@ jobs:
         with:
           context: .
           platforms: linux/amd64,linux/arm64
+          pull: true
           push: true
           tags: ${{ steps.version.outputs.tags }}
           build-args: |
+            BASE_IMAGE=${{ steps.base.outputs.image }}
             YTDLP_VERSION=${{ steps.version.outputs.version }}
