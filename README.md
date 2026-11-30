@@ -40,8 +40,8 @@ Dependabot opens pull requests for Debian major updates. Successful builds and s
 
 ## Local build
 
-The Debian base image is selected by `.base-image/Dockerfile`.
+The Debian base image is selected by `Dockerfile`.
 
 ```sh
-docker build --build-arg BASE_IMAGE="$(sed -n 's/^FROM //p' .base-image/Dockerfile)" -t yt-dlp .
+docker build -t yt-dlp .
 ```
