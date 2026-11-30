@@ -32,3 +32,11 @@ docker run --rm -v "$PWD:/work" -w /work \
 - A tag such as `2026.11.23` matches the installed yt-dlp release. Rebuilds can update the base image and other dependencies for the same yt-dlp version.
 
 Scheduled builds run about once a week.
+
+## Local build
+
+The Debian base image is pinned to Debian 13 (Trixie) in `.base-image`.
+
+```sh
+docker build --build-arg BASE_IMAGE="$(cat .base-image)" -t yt-dlp .
+```
