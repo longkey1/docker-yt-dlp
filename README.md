@@ -8,4 +8,4 @@ Each run selects the latest available stable release. A version tag can be rebui
 
 ---
 
-auto updated: 2026-11-30T09:14:18+09:00
+auto updated: 2026-11-30T09:50:46+09:00
