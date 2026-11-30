@@ -29,6 +29,23 @@ jobs:
         with:
           ref: ${{ inputs.ref || github.sha }}
 
+      - name: Resolve yt-dlp version and tags
+        id: version
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IMAGE: ghcr.io/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}
+          IMAGE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          release=$(gh api repos/yt-dlp/yt-dlp/releases/latest)
+          version=$(jq -er '.tag_name | select(test("^[0-9]{4}[.][0-9]{2}[.][0-9]{2}([.][0-9]+)?$"))' <<< "$release")
+          jq -e '[.assets[].name] | index("yt-dlp") != null' <<< "$release" > /dev/null
+          {
+            printf 'version=%s\ntags<<EOF\n%s:%s\n' "$version" "$IMAGE" "$IMAGE_TAG"
+            if [[ "$IMAGE_TAG" == latest ]]; then printf '%s:%s\n' "$IMAGE" "$version"; fi
+            printf 'EOF\n'
+          } >> "$GITHUB_OUTPUT"
+
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
 
@@ -48,5 +65,6 @@ jobs:
           context: .
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: |
-            ghcr.io/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}:${{ inputs.tag || github.ref_name }}
+          tags: ${{ steps.version.outputs.tags }}
+          build-args: |
+            YTDLP_VERSION=${{ steps.version.outputs.version }}

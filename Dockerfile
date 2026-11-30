@@ -30,6 +30,12 @@ RUN deno --version
 
 # Install yt-dlp
 # https://github.com/yt-dlp/yt-dlp#installation
-RUN curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp
-RUN chmod 0755 /usr/local/bin/yt-dlp
-RUN yt-dlp --version
+ARG YTDLP_VERSION=
+RUN set -eu; \
+    release_path=latest/download; \
+    if [ -n "${YTDLP_VERSION}" ]; then release_path="download/${YTDLP_VERSION}"; fi; \
+    curl -fsSL "https://github.com/yt-dlp/yt-dlp/releases/${release_path}/yt-dlp" -o /usr/local/bin/yt-dlp; \
+    chmod 0755 /usr/local/bin/yt-dlp; \
+    installed_version=$(yt-dlp --version); \
+    echo "yt-dlp ${installed_version}"; \
+    test -z "${YTDLP_VERSION}" || test "${installed_version}" = "${YTDLP_VERSION}"
